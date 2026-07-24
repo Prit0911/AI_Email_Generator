@@ -1,0 +1,26 @@
+{% extends 'home.html' %}
+{% block title %}
+    Result Page
+{% endblock %}
+
+{% block content %}
+<h2>Submitted Information</h2>
+<p>Name: {{ cname }}</p>
+<p>Issue: {{ cissue }}</p>
+<p>Email type: {{ etype }}</p>
+
+<h2>AI Analysis</h2>
+<p><strong>Priority:</strong> {{ priority }}</p>
+<p><strong>Reason:</strong> {{ reason }}</p>
+<p><strong>Recommended Next Action:</strong> {{ next_action }}</p>
+
+<h2>Generated Email</h2>
+<p><strong>Subject:</strong> {{ subject }}</p>
+<div style="white-space: pre-wrap; border:1px solid #ccc; padding:10px;">
+{{ body }}
+</div>
+
+<textarea rows="15" cols="60" onclick="this.select()">Subject: {{ subject }}
+
+{{ body }}</textarea>
+{% endblock %}
